@@ -35,3 +35,53 @@
 .watch-group h2 small{font-size:13px;font-weight:700;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 8px}
 .watch-group>p{color:var(--muted);font-size:14px;margin:6px 0 15px}
 @media(max-width:600px){.tile .personal-seen-btn,.tile>.primary{font-size:11px;padding:9px 5px}.seen-mark{font-size:11px}.watch-group{margin:16px 0 24px}.tile .vote-buttons button span{display:inline}.tile .vote-buttons button{font-size:11px;padding:7px 3px}}
+
+
+/* Buscar y añadir: integrated with existing PeBe Play layout. */
+.catalog-add{margin:-4px 0 22px;display:flex;justify-content:flex-end}
+.title-search{margin:0 0 24px;padding:22px;display:grid;gap:12px}
+#external-search{display:grid;gap:9px}
+.search-form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,150px) auto;gap:10px;align-items:stretch}
+.search-form-row input,.search-form-row select{min-width:0;width:100%;margin:0}
+.search-form-row button{min-width:92px;margin:0}
+.manual-shortcut{justify-self:start;padding:4px 0}
+.title-search>small,.manual-preview>small,.manual-fields>small{color:var(--muted);font-size:12px;line-height:1.55}
+.search-status{padding:14px 18px;border:1px solid var(--line);border-radius:14px;color:var(--muted);margin:14px 0}
+.local-results,.remote-results{margin:24px 0}
+.local-results>h2{margin-bottom:13px}
+.local-results>h2 small{color:var(--muted);font-size:14px;margin-left:8px}
+.search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.search-result{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:17px;align-items:start;min-width:0}
+.search-result .poster{width:100%;height:auto;min-height:0;aspect-ratio:2/3;border-radius:10px;overflow:hidden}
+.search-result .poster-text{font-size:11px;padding:8px}.search-result .poster-text b{font-size:14px}
+.search-result-info{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.search-result-info h3{line-height:1.18;font-size:19px;overflow-wrap:anywhere}
+.search-result-info .meta,.search-result-info small,.search-result-info a{font-size:12px}
+.search-result-info p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.search-result-info .primary,.search-result-info .text-btn{padding:8px 11px;font-size:13px;margin-top:3px}
+.manual-draft{margin:0 0 24px;scroll-margin-top:16px;padding:22px}
+.draft-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}
+.draft-heading p{color:var(--muted);font-size:14px;margin-top:6px}
+.manual-editor{display:grid;grid-template-columns:minmax(115px,180px) minmax(0,1fr);gap:22px;align-items:start}
+.manual-preview{display:grid;gap:9px;min-width:0}
+.manual-preview .poster{width:100%;min-height:0;aspect-ratio:2/3;height:auto;border-radius:12px}
+.manual-preview a{font-size:12px}
+.manual-fields{min-width:0;display:grid;gap:12px;border:0;padding:0;margin:0}
+.manual-fields label{min-width:0}
+.manual-fields input,.manual-fields textarea,.manual-fields select{width:100%;min-width:0}
+.manual-fields button.primary{margin-top:5px}
+.lookup-link{font-size:12px;justify-self:start;margin-top:-5px}
+@media(max-width:900px){.search-results{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .catalog-add{justify-content:stretch;margin:0 0 17px}.catalog-add button{width:100%}
+ .title-search,.manual-draft{padding:14px;border-radius:15px}
+ .search-form-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .search-form-row input{grid-column:1/-1}.search-form-row button{min-width:92px}
+ .search-result{grid-template-columns:90px minmax(0,1fr);gap:10px;padding:11px}
+ .search-result-info h3{font-size:17px}
+ .manual-editor{grid-template-columns:1fr;gap:14px}
+ .manual-preview{grid-template-columns:82px 1fr;align-items:start}
+ .manual-preview .poster{grid-row:span 2}.manual-preview a{grid-column:2}
+ .bottom-nav button{min-width:43px;flex:1 0 auto;padding-inline:2px}
+ .bottom-nav button span{font-size:9px}
+}

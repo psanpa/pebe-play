@@ -1,0 +1,59 @@
+PEBE PLAY — BUSCAR Y AÑADIR (2 de enero de 2027)
+
+NUEVA FUNCIÓN
+Pedro y Bea pueden buscar una serie o película fuera de TikTok, revisar
+sus datos y añadirla al catálogo compartido. También pueden escribir una
+ficha manual. Los duplicados se controlan en el servidor por IMDb y por
+título, tipo y año. Cada ficha nueva recibe la etiqueta habitual de novedad.
+
+PUBLICAR EN GITHUB PAGES
+1. Descomprime este ZIP.
+2. Entra en https://github.com/psanpa/pebe-play
+3. Dentro del repositorio, pulsa Add file > Upload files.
+4. Abre la carpeta Subir_a_GitHub y arrastra los TRES archivos que contiene:
+   index.html, app.js, style.css (sin subir la carpeta).
+5. Confirma la sustitución en la rama main con Commit changes.
+6. Espera a que GitHub Pages publique la nueva versión. Recarga la web,
+   si hace falta usando Ctrl+F5 en Windows.
+7. Inicia sesión y abre la sección Buscar, también accesible desde Catálogo.
+
+SUPABASE
+El cambio de permisos y la Edge Function pebe-catalog-search ya están
+aplicados en tu proyecto. NO necesitas volver a ejecutar SQL, crear
+usuarios ni cambiar config.js. Respaldo_backend solo contiene código de
+recuperación: no se sube a GitHub Pages. Se han preservado los títulos,
+votos, coincidencias, historial y permisos de las colecciones TikTok.
+
+BÚSQUEDA
+Sin otra configuración se consultan TVmaze (series, fichas normalmente
+en inglés) y Apple TV Store España (películas de su catálogo de compra o
+alquiler). No se afirma que Apple TV+ incluya una película ni que
+una cadena original esté disponible en España. Si falta un título,
+elige Añadir sin buscar. La nota IMDb se puede introducir consultando
+la ficha; otras puntuaciones nunca se etiquetan como IMDb.
+
+OPCIONAL: CATÁLOGO TMDB MÁS COMPLETO
+Puedes solicitar un API Read Access Token en tu propia cuenta de TMDB:
+https://www.themoviedb.org/settings/api
+En el panel de Supabase de PeBe Play, entra en Edge Functions > Secrets
+(y no en el archivo config.js) y crea un secreto:
+TMDB_READ_ACCESS_TOKEN
+Valor: tu propio token. No lo compartas ni lo publiques en GitHub.
+El buscador intentará usar TMDB en español, incluyendo identificadores
+IMDb y proveedores de España (datos JustWatch cuando estén disponibles).
+Si TMDB falla, usa las fuentes alternativas. La nota IMDb sigue siendo
+manual, no se confunde con la puntuación TMDB.
+TMDB proporciona información orientativa que puede variar. Los datos
+se deben revisar antes de añadir la ficha.
+Este producto utiliza la API de TMDB, pero no está respaldado ni
+certificado por TMDB. TVmaze proporciona información con atribución
+en la ficha original. Apple TV Store se enlaza como fuente del resultado.
+
+VALIDACIÓN
+Se comprobó la lógica de búsqueda y guardado con datos simulados,
+incluido el control de errores. En Supabase se comprobó con transacción
+de prueba que Bea puede insertar, que no se duplican títulos existentes,
+que los no miembros no acceden y que Bea no puede importar TikTok ni en
+bloque. La ficha de prueba se revirtió.
+La consulta de proveedores externos con una sesión real sigue pendiente
+de comprobar una vez publicada la interfaz. 
